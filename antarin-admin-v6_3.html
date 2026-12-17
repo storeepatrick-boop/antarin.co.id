@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Antarin Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --ink:#181c36;
+  --muted:#646b88;
+  --paper:#f4f5f9;
+  --card:#ffffff;
+  --line:#e3e6ef;
+  --chili:#ee4d2d;
+  --chili-dark:#d73211;
+  --chili-soft:#fff0ec;
+  --sun:#ffc233;
+  --sun-soft:#fff5d6;
+  --leaf:#1f9d57;
+  --leaf-soft:#e3f7ec;
+  --blue:#2563eb;
+  --blue-soft:#e0eaff;
+  --shadow-sm:0 2px 8px rgba(24,28,54,.05);
+  --shadow-md:0 10px 26px rgba(24,28,54,.08);
+  --hd:'Bricolage Grotesque','Trebuchet MS',sans-serif;
+  --bd:'Figtree','Segoe UI',Arial,sans-serif;
+  box-sizing:border-box;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.55 var(--bd);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;transition:all .15s ease}
+button:active:not(:disabled){transform:scale(.97)}
+input{font:inherit}
+
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;padding-top:env(safe-area-inset-top,0px);box-shadow:var(--shadow-md)}
+.bar{max-width:1140px;margin:auto;padding:13px 20px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:800 22px var(--hd);letter-spacing:-.5px}
+.brand span{color:var(--sun)}
+.pill{background:var(--chili);color:#fff;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.spacer{flex:1}
+.status-dot{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,.85);font-weight:600}
+.status-dot i{width:8px;height:8px;border-radius:50%;background:#3dd17f;display:inline-block}
+.btn-top{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:10px;padding:7px 13px;font-size:13px;font-weight:600}
+.btn-top:hover{background:rgba(255,255,255,.2)}
+
+main{max-width:1140px;margin:auto;padding:24px 20px 60px}
+
+.login-wrap{max-width:400px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow-md)}
+.login-wrap h1{font:800 24px var(--hd);margin:0 0 6px}
+.login-wrap p{margin:0 0 18px;color:var(--muted);font-size:14px}
+label{display:block;font-weight:700;margin:12px 0 5px;font-size:13px}
+input.f{width:100%;padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-size:14px}
+input.f:focus{outline:none;border-color:var(--chili);background:#fff}
+.err{color:var(--chili);font-size:13px;margin:8px 0 0;min-height:1.2em;font-weight:600}
+.big-btn{width:100%;margin-top:14px;background:var(--chili);color:#fff;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:15px}
+.hint{margin-top:14px;background:var(--sun-soft);color:#7a5200;padding:10px 12px;border-radius:10px;font-size:12.5px}
+
+.page-title{margin:0 0 18px}
+.page-title h1{font:800 28px var(--hd);margin:0 0 4px;letter-spacing:-.6px}
+.page-title p{margin:0;color:var(--muted);font-size:14.5px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:24px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:14px}
+.stat-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;flex:none}
+.stat-ico.s1{background:var(--blue-soft)}
+.stat-ico.s2{background:var(--sun-soft)}
+.stat-ico.s3{background:var(--leaf-soft)}
+.stat-ico.s4{background:var(--chili-soft)}
+.stat-val{font:800 22px var(--hd);line-height:1.1;margin-bottom:2px}
+.stat-lbl{font-size:12.5px;color:var(--muted);font-weight:600}
+
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.tabs{display:inline-flex;background:var(--card);border:1px solid var(--line);padding:5px;border-radius:14px;box-shadow:var(--shadow-sm);gap:4px;flex-wrap:wrap}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:10px;font-weight:700;font-size:13.5px;color:var(--muted)}
+.tab[aria-pressed=true]{background:var(--ink);color:#fff}
+.filter-chips{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600}
+.fchip[aria-pressed=true]{border-color:var(--chili);background:var(--chili-soft);color:var(--chili)}
+
+.ord-grid{display:grid;gap:14px}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--shadow-sm)}
+.ord-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ord-id{font:800 16.5px var(--hd)}
+.ord-rn{color:var(--muted);font-weight:600;font-size:14px}
+.badge{padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.b0{background:var(--sun-soft);color:#9a6b00}
+.b1{background:var(--blue-soft);color:var(--blue)}
+.b2{background:var(--chili-soft);color:var(--chili)}
+.b3{background:var(--leaf-soft);color:var(--leaf)}
+.qris-pill{background:var(--leaf-soft);color:var(--leaf);padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800}
+
+.ord-items{background:var(--paper);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px;font-weight:600}
+.ord-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-bottom:12px}
+.ord-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.ord-tot{font:800 17px var(--hd);color:var(--ink)}
+.btn-action{background:var(--chili);color:#fff;border:0;border-radius:12px;padding:9px 18px;font-weight:700;font-size:14px;box-shadow:var(--shadow-sm)}
+.btn-action:hover{background:var(--chili-dark)}
+
+.stock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-sm)}
+.scard-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.scard-title{font:800 17px var(--hd);display:flex;align-items:center;gap:8px}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:14px;gap:10px}
+.srow + .srow{border-top:1px dashed var(--line)}
+.toggle{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.toggle.on{background:var(--leaf-soft);color:var(--leaf);border-color:transparent}
+.toggle.off{background:var(--chili-soft);color:var(--chili);border-color:transparent}
+
+.gmap-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-sm)}
+.gmap-card iframe{width:100%;height:320px;border:0;border-radius:12px;margin-top:10px}
+
+.empty{text-align:center;color:var(--muted);padding:52px 18px;background:var(--card);border:1.5px dashed var(--line);border-radius:20px}
+.empty span{font-size:44px;display:block;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;z-index:40;font-size:14px;font-weight:600;box-shadow:var(--shadow-md)}
+@media (max-width:600px){
+  .status-dot{display:none}
+  .stats{grid-template-columns:1fr}
+  .stock-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">antarin<span>.</span></div>
+    <span class="pill">Admin Penengah (5%)</span>
+    <div class="spacer"></div>
+    <span class="status-dot"><i></i><span>Data lokal perangkat</span></span>
+    <button class="btn-top" id="btnRefresh">↻ Muat ulang</button>
+    <button class="btn-top" id="btnLogout" hidden>Keluar</button>
+  </div>
+</header>
+
+<main id="app"></main>
+<div id="toastBox" aria-live="polite"></div>
+
+<script>
+const DEFAULT_R=[
+  {id:1,n:"Nasi Goreng Mas Tarno",e:"🍛",menu:["Nasi goreng kampung","Nasi goreng seafood","Mie goreng jawa","Es teh manis"]},
+  {id:2,n:"Soto Bu Yati",e:"🍲",menu:["Soto ayam","Soto daging","Sate telur puyuh","Teh hangat"]},
+  {id:3,n:"Ayam Geprek Juragan",e:"🍗",menu:["Geprek original","Geprek mozzarella","Nasi putih","Es jeruk"]},
+  {id:4,n:"Mie Ayam Pangsit Jaya",e:"🍜",menu:["Mie ayam biasa","Mie ayam bakso","Pangsit goreng","Es teh"]},
+  {id:5,n:"Kopi Senja",e:"☕",menu:["Kopi susu gula aren","Es teler","Roti bakar coklat keju","Es matcha"]},
+  {id:6,n:"Martabak Kubah Manis",e:"🥞",menu:["Martabak manis coklat keju","Martabak telur","Terang bulan pandan","Pisang goreng"]}
+];
+
+const KEYS={
+  ORDERS:"antarin-orders",
+  STATUS:"antarin-status",
+  STOCK:"antarin-stock",
+  USER_PRODUCTS:"antarin-user-products",
+  ADMIN_SESSION:"antarin-admin-session",
+  PAYOUTS:"antarin-payouts",
+  DRIVER_GPS:"antarin-driver-gps",
+  USERS:"antarin-users"
+};
+
+const LBL=["Menunggu konfirmasi","Disiapkan","Diantar","Selesai"];
+const NX=["Terima & Siapkan","Kirim Driver","Tandai Tiba"];
+const rp=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const readLS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v??d}catch(e){return d}};
+const writeLS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+let USERS=[],ORD=[],ST={},STOCK={},USER_R=[],PAYOUTS={resto:{},driver:{}},GPS={lat:-7.0325,lng:109.3812,place:"Banyumudal, Pemalang"};
+let tab="orders",filterStep="all";
+let isAdmin=(+readLS(KEYS.ADMIN_SESSION,0))>Date.now();
+
+function loadLocal(){
+  USERS=readLS(KEYS.USERS,[]);ORD=readLS(KEYS.ORDERS,[]);
+  ST=readLS(KEYS.STATUS,{});
+  STOCK=readLS(KEYS.STOCK,{});
+  USER_R=readLS(KEYS.USER_PRODUCTS,[]);
+  PAYOUTS=readLS(KEYS.PAYOUTS,{resto:{},driver:{}});
+  GPS=readLS(KEYS.DRIVER_GPS,{lat:-7.0325,lng:109.3812,place:"Banyumudal, Pemalang"});
+}
+
+const allR=()=>[
+  ...USER_R.map(u=>({id:u.id,n:u.n+" (Mitra)",e:u.e||"🍽️",menu:(u.menu||[]).map(m=>m.n)})),
+  ...DEFAULT_R
+];
+
+const stepOfId=id=>(ST[id]&&typeof ST[id].step!=="undefined")?+ST[id].step:0;
+const isPaid=o=>!(o.pm||"").includes("QRIS")||o.paid||/DITERIMA|TERVERIFIKASI/.test(o.payStatus||"");
+const feeOfOrder=o=>o.adminFee!=null?+o.adminFee:Math.round((+o.tot||0)*0.05);
+
+function toast(m){
+  const t=document.createElement("div");t.className="toast";t.textContent=m;
+  $("#toastBox").append(t);setTimeout(()=>t.remove(),2200);
+}
+
+function verifyOrder(id){
+  const o=ORD.find(x=>x.id===id);if(!o)return;
+  if(!confirm("Pastikan dana "+rp(o.tot)+" sudah masuk di mutasi QRIS. Verifikasi pesanan "+o.id+"?"))return;
+  o.paid=true;o.payStatus="PEMBAYARAN QRIS TERVERIFIKASI";writeLS(KEYS.ORDERS,ORD);toast("Pembayaran terverifikasi");render();
+}
+function advanceOrder(id){
+  const po=ORD.find(x=>x.id===id);if(po&&!isPaid(po)){toast("Verifikasi pembayaran dulu");return;}
+  const s=stepOfId(id);
+  const drv=(ST[id]&&ST[id].drv)||["Budi","Slamet","Rina","Agus"][Math.floor(Math.random()*4)];
+  const next={step:Math.min(3,s+1),drv};
+  ST[id]=next;
+  writeLS(KEYS.STATUS,ST);
+  const ordIdx=ORD.findIndex(o=>o.id===id);
+  if(ordIdx>-1){ORD[ordIdx].step=next.step;ORD[ordIdx].drv=drv;writeLS(KEYS.ORDERS,ORD);}
+  toast("Status diperbarui: "+LBL[next.step]);
+  render();
+}
+
+function toggleStore(rid){
+  const k=STOCK[rid]||{open:true,off:[]};
+  const next={open:k.open===false?true:false,off:[...(k.off||[])]};
+  STOCK[rid]=next;
+  writeLS(KEYS.STOCK,STOCK);
+  toast(next.open?"Restoran dibuka":"Restoran ditutup sementara");
+  render();
+}
+
+function toggleMenu(rid,i){
+  const k=STOCK[rid]||{open:true,off:[]};
+  let off=[...(k.off||[])];
+  off=off.includes(i)?off.filter(x=>x!==i):[...off,i];
+  const next={open:k.open!==false,off};
+  STOCK[rid]=next;
+  writeLS(KEYS.STOCK,STOCK);
+  render();
+}
+
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+const ADH="antarin-admin-hash",ADL="antarin-admin-lock";
+const ADMIN_CRED=Object.freeze({username:"irsyadgaming2007@gmail.com",salt:"8419305271640928",hash:"397a0eed587b1319c7ecd943ae7f25f7b3698fba7c89523cd007e39f31056de7"});
+function ensureAdminCred(){
+  const cur=readLS(ADH,null);
+  if(!cur||cur.username!==ADMIN_CRED.username||cur.hash!==ADMIN_CRED.hash){
+    writeLS(ADH,{username:ADMIN_CRED.username,salt:ADMIN_CRED.salt,hash:ADMIN_CRED.hash});
+  }
+}
+function loginView(a){
+  $("#btnLogout").hidden=true;
+  ensureAdminCred();
+  a.innerHTML=`<div class="login-wrap">
+    <h1>Masuk admin</h1>
+    <p>Panel verifikasi pembayaran QRIS dan pengantaran.</p>
+    <label for="adUser">Username / Email</label>
+    <input class="f" id="adUser" type="text" autocomplete="username" placeholder="irsyadgaming2007@gmail.com">
+    <label for="adPass">Kata sandi</label>
+    <input class="f" id="adPass" type="password" autocomplete="current-password">
+    <p class="err" id="adErr" role="alert"></p>
+    <button class="big-btn" id="btnAdLogin">Masuk</button></div>`;
+  const doLogin=async()=>{
+    ensureAdminCred();
+    const u=($("#adUser").value||"").trim().toLowerCase();
+    const p=$("#adPass").value,err=$("#adErr"),lock=readLS(ADL,{n:0,until:0});
+    if(lock.until>Date.now()){err.textContent="Terlalu banyak percobaan. Coba lagi "+Math.ceil((lock.until-Date.now())/60000)+" menit lagi.";return;}
+    const ok=()=>{writeLS(ADL,{n:0,until:0});isAdmin=true;writeLS(KEYS.ADMIN_SESSION,Date.now()+8*36e5);toast("Selamat datang, Admin");render();};
+    const st=readLS(ADH,{});
+    if(u===ADMIN_CRED.username&&st.hash&&st.hash===await sha(st.salt+p)){ok();return;}
+    const n=(lock.n||0)+1;writeLS(ADL,n>=5?{n:0,until:Date.now()+5*60000}:{n,until:0});
+    await new Promise(r=>setTimeout(r,700));err.textContent="Username atau sandi salah.";
+  };
+  $("#btnAdLogin").onclick=doLogin;
+  a.querySelectorAll("input").forEach(x=>x.onkeydown=e=>{if(e.key==="Enter")doLogin();});
+}
+
+function ordersView(){
+  let L=[...ORD].sort((x,y)=>(y.ts||0)-(x.ts||0));
+  if(filterStep!=="all")L=L.filter(o=>stepOfId(o.id)===+filterStep);
+  if(!L.length)return `<div class="empty"><span>📭</span>Belum ada pesanan ${filterStep==="all"?"masuk":"pada status ini"}.<br>Pesanan QRIS akan masuk ke admin sebagai penengah dengan fee 5%.</div>`;
+  return `<div class="ord-grid">
+    ${L.map(o=>{
+      const s=stepOfId(o.id);
+      const isQris=(o.pm||"").includes("QRIS");
+      const fee=feeOfOrder(o);
+      const net=Math.max(0,(+o.tot||0)-fee);const paid=isPaid(o);
+      return `<div class="ord">
+        <div class="ord-top">
+          <div>
+            <div class="ord-id">${esc(o.id)} ${isQris?`<span class="qris-pill">✓ QRIS Penengah</span>`:""} ${o.cod?`<span class="qris-pill" style="background:var(--sun-soft);color:#9a6b00">💵 COD${o.codCollected?(o.codSettled?" · Sudah disetor":" · Tunai di driver"):""}</span>`:""}</div>
+            <div class="ord-rn">${esc(o.rn)}</div>
+          </div>
+          <span class="badge b${s}">${LBL[s]}</span>
+        </div>
+        <div class="ord-items">${(o.items||[]).map(i=>`${esc(i.q)}× ${esc(i.n)}${i.v&&i.v!=="Normal"?` (${esc(i.v)})`:""}`).join(" · ")}</div>
+        <div class="ord-meta">
+          <span>👤 ${esc(o.nm||o.uid||"Pelanggan")}</span>
+          <span>💳 ${esc(o.pm)} (${esc(o.payStatus||"")})</span>
+          <span>🏦 Fee Admin (5%): <b>${rp(fee)}</b></span>
+          <span>💵 Hak Mitra/Driver: <b>${rp(net)}</b></span>
+          <span>🛵 Driver: ${esc((ST[o.id]&&ST[o.id].drv)||o.drv||"-")}</span>
+          <span>📍 ${esc(o.ad)}</span>
+        </div>
+        <div class="ord-foot">
+          <div class="ord-tot">Total: ${rp(+o.tot||0)}</div>
+          ${!paid?`<button class="btn-action" data-v="${esc(o.id)}">Verifikasi Pembayaran</button>`:s<3?`<button class="btn-action" data-o="${esc(o.id)}">${NX[s]} →</button>`:`<span style="color:var(--leaf);font-weight:700;font-size:13.5px">✓ Selesai diantar</span>`}
+        </div>
+      </div>`;
+    }).join("")}
+  </div>`;
+}
+
+function mapsAndPayoutView(){
+  const restoEntries=Object.entries(PAYOUTS.resto||{});
+  const drvEntries=Object.entries(PAYOUTS.driver||{});
+  const mapUrl=`https://maps.google.com/maps?q=${encodeURIComponent(GPS.lat+","+GPS.lng)}&z=15&output=embed`;
+  const extUrl=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(GPS.lat+","+GPS.lng)}`;
+
+  return `
+    <div class="gmap-card" style="margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div>
+          <h2 style="margin:0;font-size:18px">🗺️ Pantau Lokasi Driver via Google Maps</h2>
+          <div style="font-size:13px;color:var(--muted)">Posisi terkini: <b>${esc(GPS.place||"Titik Driver")}</b> (${esc(GPS.lat)}, ${esc(GPS.lng)})</div>
+        </div>
+        <a href="${extUrl}" target="_blank" rel="noopener" class="btn-action" style="text-decoration:none">Buka Google Maps ↗</a>
+      </div>
+      <iframe src="${mapUrl}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Maps Driver"></iframe>
+    </div>
+
+    <div class="stock-grid">
+      <div class="scard">
+        <div class="scard-head"><div class="scard-title">🏪 Rekening / E-Wallet Restoran</div></div>
+        ${restoEntries.length?restoEntries.map(([uid,p])=>`
+          <div class="srow">
+            <div><b>${esc(p.holder||uid)}</b><div style="font-size:12.5px;color:var(--muted)">${esc(p.method)} · <b>${esc(p.account)}</b></div></div>
+            <span class="qris-pill">Siap Transfer</span>
+          </div>
+        `).join(""):`<div style="color:var(--muted);font-size:13.5px">Belum ada penjual/restoran yang mengisi rekening atau e-wallet.</div>`}
+      </div>
+
+      <div class="scard">
+        <div class="scard-head"><div class="scard-title">🛵 Rekening / E-Wallet Driver</div></div>
+        ${drvEntries.length?drvEntries.map(([uid,p])=>`
+          <div class="srow">
+            <div><b>${esc(p.holder||uid)}</b><div style="font-size:12.5px;color:var(--muted)">${esc(p.method)} · <b>${esc(p.account)}</b></div></div>
+            <span class="qris-pill">Siap Transfer</span>
+          </div>
+        `).join(""):`<div style="color:var(--muted);font-size:13.5px">Belum ada driver yang mengisi rekening atau e-wallet.</div>`}
+      </div>
+    </div>
+  `;
+}
+
+function codView(){
+  const L=ORD.filter(o=>o.cod&&o.codCollected).sort((x,y)=>(y.codAt||0)-(x.codAt||0)),by={};
+  L.filter(o=>!o.codSettled).forEach(o=>{const k=o.drv||o.codBy||"-";by[k]=(by[k]||0)+(+o.tot||0);});
+  return `<div class="scard" style="margin-bottom:16px"><div class="scard-head"><div class="scard-title">💵 Tunai yang Masih di Tangan Driver</div></div>
+    ${Object.keys(by).length?Object.entries(by).map(([k,v])=>`<div class="srow"><b>🛵 ${esc(k)}</b><b>${rp(v)}</b></div>`).join(""):`<div style="color:var(--muted);font-size:13.5px">Tidak ada tunai tertahan.</div>`}</div>
+    <div class="ord-grid">${L.length?L.map(o=>`<div class="ord"><div class="ord-top"><div><div class="ord-id">${esc(o.id)} <span class="qris-pill" style="background:var(--sun-soft);color:#9a6b00">💵 COD</span></div><div class="ord-rn">${esc(o.rn)} · Driver: ${esc(o.drv||"-")}</div></div><span class="badge ${o.codSettled?"b3":"b0"}">${o.codSettled?"Sudah disetor":"Belum disetor"}</span></div>
+      <div class="ord-foot"><div class="ord-tot">Tunai: ${rp(o.tot)}</div>${o.codSettled?`<span style="color:var(--leaf);font-weight:700;font-size:13.5px">✓ Diterima admin</span>`:`<button class="btn-action" data-cs="${esc(o.id)}">Tandai Setoran Diterima</button>`}</div></div>`).join(""):`<div class="empty"><span>💵</span>Belum ada tunai COD yang dikumpulkan driver.</div>`}</div>`;
+}
+function usersView(){
+  const R=["Pelanggan","Penjual / Restoran","Driver"],ic={"Pelanggan":"🛍️","Penjual / Restoran":"🏪","Driver":"🛵"};
+  return `<div class="stock-grid">${R.map(r=>{const L=USERS.filter(u=>(u.role||"Pelanggan")===r);return `<div class="scard"><div class="scard-head"><div class="scard-title"><span>${ic[r]}</span>${r}</div><span class="qris-pill">${L.length} akun</span></div>
+    ${L.length?L.map(u=>`<div class="srow"><div><b>${esc(u.name)}</b><div style="font-size:12.5px;color:var(--muted)">${esc(u.id)}</div></div><button class="toggle ${u.blocked?"off":"on"}" data-u="${esc(u.id)}">${u.blocked?"Diblokir":"Aktif"}</button></div>`).join(""):`<div style="color:var(--muted);font-size:13.5px">Belum ada akun.</div>`}</div>`;}).join("")}</div>`;
+}
+function stockView(){
+  return `<div class="stock-grid">
+    ${allR().map(r=>{
+      const k=STOCK[r.id]||{},off=k.off||[],isClosed=k.open===false;
+      return `<div class="scard">
+        <div class="scard-head">
+          <div class="scard-title"><span>${r.e}</span>${esc(r.n)}</div>
+          <button class="toggle ${isClosed?"off":"on"}" data-r="${r.id}">${isClosed?"Tutup":"Buka"}</button>
+        </div>
+        ${r.menu.map((m,i)=>{
+          const isOff=off.includes(i);
+          return `<div class="srow">
+            <span>${esc(m)}</span>
+            <button class="toggle ${isOff?"off":"on"}" data-r="${r.id}" data-m="${i}">${isOff?"Habis":"Tersedia"}</button>
+          </div>`;
+        }).join("")}
+      </div>`;
+    }).join("")}
+  </div>`;
+}
+
+function render(){
+  const a=$("#app");
+  if(!isAdmin){loginView(a);return;}
+  $("#btnLogout").hidden=false;
+  loadLocal();
+  const act=ORD.filter(o=>stepOfId(o.id)<3).length;
+  const qrisSum=ORD.filter(o=>(o.pm||"").includes("QRIS")&&isPaid(o)).reduce((s,o)=>s+(+o.tot||0),0);
+  const fee5Sum=ORD.filter(isPaid).reduce((s,o)=>s+feeOfOrder(o),0);
+  const codPend=ORD.filter(o=>o.cod&&o.codCollected&&!o.codSettled).reduce((s,o)=>s+(+o.tot||0),0);
+  a.innerHTML=`
+    <div class="page-title">
+      <h1>Panel Admin Penengah QRIS (Fee 5%)</h1>
+      <p>Dana QRIS masuk ke admin sebagai penengah, potongan fee 5% per transaksi, Google Maps driver, &amp; rekening/e-wallet payout.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-ico s1">📦</div><div><div class="stat-val">${ORD.length}</div><div class="stat-lbl">Total Pesanan</div></div></div>
+      <div class="stat"><div class="stat-ico s2">🔥</div><div><div class="stat-val">${act}</div><div class="stat-lbl">Pesanan Aktif</div></div></div>
+      <div class="stat"><div class="stat-ico s4">📱</div><div><div class="stat-val">${rp(qrisSum)}</div><div class="stat-lbl">Dana QRIS Masuk Admin</div></div></div>
+      <div class="stat"><div class="stat-ico s3">💰</div><div><div class="stat-val">${rp(fee5Sum)}</div><div class="stat-lbl">Fee Admin (5%)</div></div></div>
+      <div class="stat"><div class="stat-ico s2">💵</div><div><div class="stat-val">${rp(codPend)}</div><div class="stat-lbl">COD Belum Disetor Driver</div></div></div>
+    </div>
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab" aria-pressed="${tab==="orders"}" data-t="orders">Pesanan & Fee 5%</button>
+        <button class="tab" aria-pressed="${tab==="maps"}" data-t="maps">Maps Driver & Rekening</button>
+        <button class="tab" aria-pressed="${tab==="stock"}" data-t="stock">Restoran & Menu</button>
+        <button class="tab" aria-pressed="${tab==="cod"}" data-t="cod">COD & Setoran</button>
+        <button class="tab" aria-pressed="${tab==="users"}" data-t="users">Pengguna</button>
+      </div>
+      ${tab==="orders"?`<div class="filter-chips">
+        <button class="fchip" aria-pressed="${filterStep==="all"}" data-f="all">Semua</button>
+        <button class="fchip" aria-pressed="${filterStep==="0"}" data-f="0">Menunggu</button>
+        <button class="fchip" aria-pressed="${filterStep==="1"}" data-f="1">Disiapkan</button>
+        <button class="fchip" aria-pressed="${filterStep==="2"}" data-f="2">Diantar</button>
+        <button class="fchip" aria-pressed="${filterStep==="3"}" data-f="3">Selesai</button>
+      </div>`:""}
+    </div>
+    ${tab==="orders"?ordersView():tab==="maps"?mapsAndPayoutView():tab==="cod"?codView():tab==="users"?usersView():stockView()}
+  `;
+  a.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();});
+  a.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filterStep=b.dataset.f;render();});
+  a.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>verifyOrder(b.dataset.v));
+  a.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>advanceOrder(b.dataset.o));
+  a.querySelectorAll("[data-cs]").forEach(b=>b.onclick=()=>{const o=ORD.find(x=>x.id===b.dataset.cs);if(!o||!confirm("Pastikan tunai "+rp(o.tot)+" dari driver sudah diterima."))return;o.codSettled=true;o.codSettledAt=Date.now();o.payStatus="COD DISETOR KE ADMIN";writeLS(KEYS.ORDERS,ORD);toast("Setoran COD diterima");render();});
+  a.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const u=USERS.find(x=>x.id===b.dataset.u);if(!u)return;u.blocked=!u.blocked;writeLS(KEYS.USERS,USERS);toast(u.blocked?"Akun diblokir":"Akun diaktifkan");render();});
+  a.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
+    if(b.dataset.m!==undefined)toggleMenu(+b.dataset.r,+b.dataset.m);
+    else toggleStore(+b.dataset.r);
+  });
+}
+
+window.addEventListener("storage",e=>{
+  if([KEYS.ORDERS,KEYS.STATUS,KEYS.STOCK,KEYS.USER_PRODUCTS,KEYS.PAYOUTS,KEYS.DRIVER_GPS,KEYS.USERS].includes(e.key)){
+    if(isAdmin){render();}
+  }
+});
+
+$("#btnRefresh").onclick=()=>{loadLocal();render();toast("Data diperbarui");};
+$("#btnLogout").onclick=()=>{isAdmin=false;localStorage.removeItem(KEYS.ADMIN_SESSION);toast("Keluar dari Panel Admin");render();};
+loadLocal();
+render();
+</script>
+</body>
+</html>
